@@ -1,0 +1,80 @@
+.ticketing{display:grid;align-content:start;gap:18px;width:100%;min-width:0}
+.ticket-section{display:grid;align-content:start;gap:18px;min-width:0;container-type:inline-size}
+.ticket-heading{display:grid;gap:8px;padding:clamp(18px,4vw,34px);border:1px solid var(--border);border-radius:18px;background:linear-gradient(140deg,var(--tint),var(--panel) 75%);overflow-wrap:anywhere}
+.ticket-heading h1{font-size:clamp(2rem,5.5vw,3.6rem)}
+.ticket-heading>p:not(.eyebrow),.ticket-card>p:not(.eyebrow){color:var(--muted)}
+.ticket-heading .eyebrow{color:var(--accent)}
+.ticket-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:7px}
+.ticket-actions form{margin:0}
+.ticket-grid,.ticket-gate{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.ticket-gate{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);min-height:clamp(330px,56dvh,720px)}
+.ticket-card{display:grid;align-content:start;gap:9px;min-width:0;padding:clamp(16px,3vw,23px);border:1px solid var(--border);border-radius:14px;background:var(--panel);box-shadow:var(--shadow);overflow-wrap:anywhere}
+.ticket-card h2{font-size:1.3rem}
+.ticket-card>.button{justify-self:start}
+.ticket-form,.ticket-fields{display:grid;gap:12px}
+.ticket-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.ticket-form .field{max-width:100%;padding:0}
+.ticketing select{min-height:44px;padding:8px 11px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.ticket-seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;max-height:350px;overflow:auto;padding:4px}
+.ticket-seats button{min-height:42px;padding:4px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:650}
+.ticket-seats button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ticket-seats button:disabled{cursor:not-allowed;background:var(--hover);text-decoration:line-through}
+.ticket-list{padding-inline-start:20px;margin:2px 0}
+.ticket-list li{margin-block:4px}
+.ticket-list li form{display:inline-block;margin-inline-start:6px}
+.boarding-actions{margin-top:0}
+.ticket-boarding-pass{--pass-head:#12243d;--pass-accent:#8de3dd;--pass-rule:var(--border);border:1px solid var(--pass-rule);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden;overflow-wrap:anywhere}
+.boarding-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px clamp(18px,3vw,36px);background:var(--pass-head);color:#fff}
+.boarding-header .eyebrow{color:var(--pass-accent)}
+.boarding-header strong{font-size:1.16rem}
+.boarding-status{padding:5px 10px;border:1px solid var(--pass-accent);border-radius:4px;color:#fff;font-weight:650}
+.boarding-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,27%);gap:0}
+.boarding-main,.boarding-stub{display:grid;gap:clamp(14px,2vw,24px);align-content:start;min-width:0;padding:clamp(18px,3vw,36px)}
+.boarding-main h1{font-size:clamp(1.7rem,4vw,3.6rem);margin-top:5px}
+.boarding-stub{position:relative;border-inline-start:1px dashed var(--pass-rule);background:var(--bg)}
+.boarding-stub::before{content:'';width:14px;height:14px;position:absolute;inset-block-start:-7px;inset-inline-start:-7px;border-radius:50%;background:var(--bg)}
+.boarding-stub>p{color:var(--muted);max-width:28ch}
+.boarding-seat{font-size:clamp(1.55rem,3.8vw,3.8rem);font-weight:780;line-height:1.05}
+.boarding-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0;padding:14px 0;border-block:1px solid var(--pass-rule)}
+.boarding-fields dt{color:var(--muted);font-size:.79rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.boarding-fields dd{margin:3px 0 0;font-weight:650}
+.boarding-linear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ticket-codes figure{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:4px;margin:0;padding:8px;border:1px solid var(--pass-rule);border-radius:6px;background:#fff;color:#12243d;break-inside:avoid}
+.ticket-codes img{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.boarding-stub img{width:min(100%,16rem)}
+.boarding-linear img{max-height:8rem;object-fit:contain}
+.ticket-codes figcaption{font-weight:650;font-size:.85rem}
+.ticket-codes code{font-size:clamp(.76rem,1.65vw,1.04rem);user-select:all}
+@media screen and (max-width:760px){.boarding-body{grid-template-columns:minmax(0,1fr)}.boarding-stub{border-inline-start:0;border-block-start:1px dashed var(--pass-rule)}.boarding-stub::before{display:none}}
+@media screen and (max-width:440px){.boarding-linear{grid-template-columns:minmax(0,1fr)}}
+.ticket-camera{width:100%;max-height:46dvh;border-radius:10px;background:#000;object-fit:contain}
+.ticket-result{display:grid;align-content:center;gap:7px;min-width:0;padding:clamp(17px,4vw,36px);border:1px solid var(--border);border-radius:15px;background:var(--tint);overflow-wrap:anywhere}
+.ticket-result[data-scan-result=admitted]{background:var(--ok);color:var(--success)}
+.ticket-result:is([data-scan-result=duplicate],[data-scan-result=invalid],[data-scan-result=wrong-event],[data-scan-result=error]){background:var(--bad);color:var(--danger)}
+.ticket-result .eyebrow{color:inherit}
+.ticket-scan-name{font-size:clamp(1.5rem,6vw,3rem);font-weight:750;line-height:1.1}
+.ticket-table{overflow:auto}
+.ticket-table table{width:100%;border-collapse:collapse}
+.ticket-table th,.ticket-table td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+.ticket-display{min-height:100dvh;padding:clamp(12px,2.5vw,42px);grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(12px,2vw,26px);align-content:stretch}
+.ticket-monitor-head{display:flex;justify-content:space-between;align-items:center;gap:20px;min-width:0}
+.ticket-monitor-head h1{font-size:clamp(1.8rem,4.6vw,4rem);margin:3px 0 5px;overflow-wrap:anywhere}
+.ticket-monitor-head p:not(.eyebrow){color:var(--muted)}
+.ticket-monitor-count{display:grid;min-width:7rem;padding:10px 18px;border:1px solid var(--border);border-radius:10px;background:var(--panel);text-align:center;line-height:1.2}
+.ticket-monitor-count strong{font-size:clamp(1.7rem,4vw,3.4rem);font-variant-numeric:tabular-nums}
+.ticket-monitor-count span{font-size:.9rem;color:var(--muted)}
+.ticket-display .ticket-result{min-height:clamp(230px,52dvh,820px);padding:clamp(22px,6vw,120px);gap:14px}
+.ticket-display [data-scan-outcome]{font-size:clamp(1.1rem,3vw,2.8rem);text-transform:uppercase}
+.ticket-display .ticket-scan-name{font-size:clamp(2rem,8vw,7rem)}
+.ticket-display [data-scan-detail]{font-size:clamp(1rem,2.25vw,2rem)}
+.ticket-monitor-footer{display:grid;gap:8px}
+.ticket-monitor-footer .ticket-actions{margin:0}
+.ticket-monitor-footer [data-display-status]{color:var(--muted)}
+.ticket-phone summary{display:list-item;width:fit-content;min-height:44px;padding:10px 2px;font-weight:650;cursor:pointer;color:var(--accent)}
+.ticket-phone summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ticket-phone-content{display:flex;align-items:start;gap:14px;flex-wrap:wrap}
+.ticket-phone-content img{border:1px solid var(--border);border-radius:5px;background:#fff;image-rendering:pixelated}
+.ticket-phone-content div{display:grid;gap:5px;flex:1 1 20rem;min-width:0;overflow-wrap:anywhere}
+@media (max-width:800px){.ticket-gate{grid-template-columns:minmax(0,1fr);min-height:0}.ticket-gate>[data-scan-result]{grid-row:1;min-height:150px}.ticket-monitor-count{min-width:5.5rem;padding:8px 10px}}
+@container (max-width:690px){.boarding-body{grid-template-columns:minmax(0,1fr)}.boarding-stub{border-inline-start:0;border-block-start:1px dashed var(--pass-rule)}.boarding-stub::before{display:none}.ticket-gate{grid-template-columns:minmax(0,1fr);min-height:0}.ticket-gate>[data-scan-result]{grid-row:1;min-height:150px}}
+@media print{body:has(.ticket-pass){background:#fff;color:#000}body:has(.ticket-pass) :is(.sidebar,.topline,.guest-top,.guest-shell>footer,.ticket-heading,.ticket-actions,.skip,[aria-label="Ticket navigation"]){display:none!important}body:has(.ticket-pass) :is(.app-shell,.guest-shell,.settings-grid){display:block}.ticket-section{container-type:normal}.ticket-boarding-pass{--ink:#13243d;--panel:#fff;--bg:#f5f7fa;--muted:#354252;--pass-rule:#bac4cf;background:#fff;color:#13243d;box-shadow:none;print-color-adjust:exact}.boarding-body{grid-template-columns:minmax(0,1fr) 27%}}
